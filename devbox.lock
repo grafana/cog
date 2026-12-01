@@ -244,42 +244,42 @@
         }
       }
     },
-    "php@8.5.12": {
-      "last_modified": "2026-10-24T11:44:37Z",
+    "php@8.6.0": {
+      "last_modified": "2026-11-29T13:33:18Z",
       "plugin_version": "0.0.4",
-      "resolved": "github:NixOS/nixpkgs/d3b13ad75cc492690728f9307e443dec9ef9a20e#php",
+      "resolved": "github:NixOS/nixpkgs/d9479961b0aad699cf4ab2f6b5b4d8751dabeaea#php86",
       "source": "devbox-search",
-      "version": "8.5.12",
+      "version": "8.6.0",
       "systems": {
         "aarch64-darwin": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/6zrslij504rm1s420i2klhkxjss2qr0f-php-with-extensions-8.5.12",
+              "path": "/nix/store/ddcjzb583x9k213svczlb7k36z21l1xd-php-with-extensions-8.6.0",
               "default": true
             }
           ],
-          "store_path": "/nix/store/6zrslij504rm1s420i2klhkxjss2qr0f-php-with-extensions-8.5.12"
+          "store_path": "/nix/store/ddcjzb583x9k213svczlb7k36z21l1xd-php-with-extensions-8.6.0"
         },
         "aarch64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/bcyisq530wmfrkxrkjmr817si49wqmwl-php-with-extensions-8.5.12",
+              "path": "/nix/store/pwibw38icbmppcxvdiagg9gf8iwa1b1p-php-with-extensions-8.6.0",
               "default": true
             }
           ],
-          "store_path": "/nix/store/bcyisq530wmfrkxrkjmr817si49wqmwl-php-with-extensions-8.5.12"
+          "store_path": "/nix/store/pwibw38icbmppcxvdiagg9gf8iwa1b1p-php-with-extensions-8.6.0"
         },
         "x86_64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/x2b9xr7jbni827d82hy9mz67w1cy5rfs-php-with-extensions-8.5.12",
+              "path": "/nix/store/wdcblk2br7nrzmyl320xr4kp6i84wqi9-php-with-extensions-8.6.0",
               "default": true
             }
           ],
-          "store_path": "/nix/store/x2b9xr7jbni827d82hy9mz67w1cy5rfs-php-with-extensions-8.5.12"
+          "store_path": "/nix/store/wdcblk2br7nrzmyl320xr4kp6i84wqi9-php-with-extensions-8.6.0"
         }
       }
     },
