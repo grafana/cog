@@ -9,7 +9,7 @@
     "golangci-lint@2.15.0",
     "yarn@1.22",
     "gradle@8.14.8",
-    "goreleaser@2.20.1"
+    "goreleaser@2.20.2"
   ],
   "shell": {
     "init_hook": [
