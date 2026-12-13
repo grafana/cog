@@ -6,7 +6,7 @@
     "php83Packages.composer@2.11.3",
     "php83Packages.phpstan@2.1.1",
     "python@3.15",
-    "golangci-lint@2.15.0",
+    "golangci-lint@2.16.0",
     "yarn@1.22",
     "gradle@8.14.8",
     "goreleaser@2.20.1"
