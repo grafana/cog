@@ -43,41 +43,41 @@
         }
       }
     },
-    "golangci-lint@2.15.0": {
-      "last_modified": "2026-10-24T11:44:37Z",
-      "resolved": "github:NixOS/nixpkgs/d3b13ad75cc492690728f9307e443dec9ef9a20e#golangci-lint",
+    "golangci-lint@2.16.0": {
+      "last_modified": "2026-12-17T07:46:21Z",
+      "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575#golangci-lint",
       "source": "devbox-search",
-      "version": "2.15.0",
+      "version": "2.16.0",
       "systems": {
         "aarch64-darwin": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/fqs2vmc1byxf6c66yvl8d7hdhbf48grf-golangci-lint-2.15.0",
+              "path": "/nix/store/rp1wls0lr5b9fdrzd62ra6naqgxdm4pz-golangci-lint-2.16.0",
               "default": true
             }
           ],
-          "store_path": "/nix/store/fqs2vmc1byxf6c66yvl8d7hdhbf48grf-golangci-lint-2.15.0"
+          "store_path": "/nix/store/rp1wls0lr5b9fdrzd62ra6naqgxdm4pz-golangci-lint-2.16.0"
         },
         "aarch64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/zvplx6lc4dg5pxrmpkgl3ch1x37zpr6p-golangci-lint-2.15.0",
+              "path": "/nix/store/rcm3xd3ind2phfqp86waghgcx7gw2h5d-golangci-lint-2.16.0",
               "default": true
             }
           ],
-          "store_path": "/nix/store/zvplx6lc4dg5pxrmpkgl3ch1x37zpr6p-golangci-lint-2.15.0"
+          "store_path": "/nix/store/rcm3xd3ind2phfqp86waghgcx7gw2h5d-golangci-lint-2.16.0"
         },
         "x86_64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/igxlgznd0xbmn0qjdq4jl88ahcbs4bd2-golangci-lint-2.15.0",
+              "path": "/nix/store/0vp1j78hawfry2iyk3yxwa8ind1gg39a-golangci-lint-2.16.0",
               "default": true
             }
           ],
-          "store_path": "/nix/store/igxlgznd0xbmn0qjdq4jl88ahcbs4bd2-golangci-lint-2.15.0"
+          "store_path": "/nix/store/0vp1j78hawfry2iyk3yxwa8ind1gg39a-golangci-lint-2.16.0"
         }
       }
     },
@@ -119,42 +119,42 @@
         }
       }
     },
-    "gradle@8.14.8": {
-      "last_modified": "2026-11-29T13:33:18Z",
+    "gradle@8.14.9": {
+      "last_modified": "2026-12-17T07:46:21Z",
       "plugin_version": "0.0.1",
-      "resolved": "github:NixOS/nixpkgs/d9479961b0aad699cf4ab2f6b5b4d8751dabeaea#gradle",
+      "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575#gradle",
       "source": "devbox-search",
-      "version": "8.14.8",
+      "version": "8.14.9",
       "systems": {
         "aarch64-darwin": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/j6hvdy04j26fq9fis6xlfrphmagvk7wv-gradle-8.14.8",
+              "path": "/nix/store/vag28chl9sdlkhdqcxga88fny69w3z8s-gradle-8.14.9",
               "default": true
             }
           ],
-          "store_path": "/nix/store/j6hvdy04j26fq9fis6xlfrphmagvk7wv-gradle-8.14.8"
+          "store_path": "/nix/store/vag28chl9sdlkhdqcxga88fny69w3z8s-gradle-8.14.9"
         },
         "aarch64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/xgj0px1jgw9vlpfdpx1bg9zr69c2h4sa-gradle-8.14.8",
+              "path": "/nix/store/2h6m9c5ld315r6qn0z0rcmyr4i171fzy-gradle-8.14.9",
               "default": true
             }
           ],
-          "store_path": "/nix/store/xgj0px1jgw9vlpfdpx1bg9zr69c2h4sa-gradle-8.14.8"
+          "store_path": "/nix/store/2h6m9c5ld315r6qn0z0rcmyr4i171fzy-gradle-8.14.9"
         },
         "x86_64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/7pp2b54gwy3g23rwn25p4mvwxs1lhn95-gradle-8.14.8",
+              "path": "/nix/store/dapz53g7p5vpkdlsgyx5myxclsqqmvbq-gradle-8.14.9",
               "default": true
             }
           ],
-          "store_path": "/nix/store/7pp2b54gwy3g23rwn25p4mvwxs1lhn95-gradle-8.14.8"
+          "store_path": "/nix/store/dapz53g7p5vpkdlsgyx5myxclsqqmvbq-gradle-8.14.9"
         }
       }
     },
@@ -244,42 +244,42 @@
         }
       }
     },
-    "php@8.5.12": {
-      "last_modified": "2026-10-24T11:44:37Z",
+    "php@8.6.0": {
+      "last_modified": "2026-11-29T13:33:18Z",
       "plugin_version": "0.0.4",
-      "resolved": "github:NixOS/nixpkgs/d3b13ad75cc492690728f9307e443dec9ef9a20e#php",
+      "resolved": "github:NixOS/nixpkgs/d9479961b0aad699cf4ab2f6b5b4d8751dabeaea#php86",
       "source": "devbox-search",
-      "version": "8.5.12",
+      "version": "8.6.0",
       "systems": {
         "aarch64-darwin": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/6zrslij504rm1s420i2klhkxjss2qr0f-php-with-extensions-8.5.12",
+              "path": "/nix/store/ddcjzb583x9k213svczlb7k36z21l1xd-php-with-extensions-8.6.0",
               "default": true
             }
           ],
-          "store_path": "/nix/store/6zrslij504rm1s420i2klhkxjss2qr0f-php-with-extensions-8.5.12"
+          "store_path": "/nix/store/ddcjzb583x9k213svczlb7k36z21l1xd-php-with-extensions-8.6.0"
         },
         "aarch64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/bcyisq530wmfrkxrkjmr817si49wqmwl-php-with-extensions-8.5.12",
+              "path": "/nix/store/pwibw38icbmppcxvdiagg9gf8iwa1b1p-php-with-extensions-8.6.0",
               "default": true
             }
           ],
-          "store_path": "/nix/store/bcyisq530wmfrkxrkjmr817si49wqmwl-php-with-extensions-8.5.12"
+          "store_path": "/nix/store/pwibw38icbmppcxvdiagg9gf8iwa1b1p-php-with-extensions-8.6.0"
         },
         "x86_64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/x2b9xr7jbni827d82hy9mz67w1cy5rfs-php-with-extensions-8.5.12",
+              "path": "/nix/store/wdcblk2br7nrzmyl320xr4kp6i84wqi9-php-with-extensions-8.6.0",
               "default": true
             }
           ],
-          "store_path": "/nix/store/x2b9xr7jbni827d82hy9mz67w1cy5rfs-php-with-extensions-8.5.12"
+          "store_path": "/nix/store/wdcblk2br7nrzmyl320xr4kp6i84wqi9-php-with-extensions-8.6.0"
         }
       }
     },
