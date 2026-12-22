@@ -419,7 +419,12 @@ func (jenny Schema) formatDisjunction(typeDef ir.Type) Definition {
 		typeDef.AsDisjunction().Branches,
 		jenny.formatType,
 		func(d Definition) string {
-			key, _ := json.Marshal(d)
+			key, err := json.Marshal(d)
+			if err != nil {
+				// A unique key keeps branches that cannot be encoded from merging.
+				return fmt.Sprintf("%p", d)
+			}
+
 			return string(key)
 		},
 	)
