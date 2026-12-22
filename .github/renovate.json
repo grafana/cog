@@ -1,0 +1,32 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended"
+  ],
+  "ignorePaths": [
+    "**/node_modules/**",
+    "**/bower_components/**",
+    "**/vendor/**",
+    "**/__tests__/**",
+    "**/test/**",
+    "**/tests/**",
+    "**/__fixtures__/**",
+    "**/.mise/locks/**",
+    "**/.config/mise/locks/**"
+  ],
+  "packageRules": [
+    {
+      "matchManagers": [
+        "gomod"
+      ],
+      "matchPackageNames": [
+        "golang.org/x/**"
+      ],
+      "enabled": true,
+      "groupName": "golang.org/x modules",
+      "description": "Group golang.org/x updates into a single PR across all go modules. enabled=true also covers indirect requirements, which gomod skips by default, so examples/language-plugin is bumped together with the root. Automerged once all checks pass",
+      "automerge": true
+    }
+  ],
+  "platformAutomerge": false
+}

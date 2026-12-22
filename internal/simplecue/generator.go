@@ -2,6 +2,7 @@ package simplecue
 
 import (
 	"fmt"
+	"math"
 	"strconv"
 	"strings"
 
@@ -581,9 +582,20 @@ func (g *generator) declareDisjunction(v cue.Value, hints ir.JenniesHints, defau
 	_, disjunctionBranchesWithPossibleDefault := v.Expr()
 	defaultAsCueValue, hasDefault := v.Default()
 
+	// Some versions of CUE give an implicit default to disjunctions of lists (an empty list)
+	// that equals all of the branches: it doesn't single out any of them.
+	branchesEqualToDefault := 0
+	if hasDefault {
+		for _, branch := range disjunctionBranchesWithPossibleDefault {
+			if branch.Equals(defaultAsCueValue) {
+				branchesEqualToDefault++
+			}
+		}
+	}
+
 	disjunctionBranches := make([]cue.Value, 0, len(disjunctionBranchesWithPossibleDefault))
 	for _, branch := range disjunctionBranchesWithPossibleDefault {
-		if hasDefault && branch.Equals(defaultAsCueValue) {
+		if hasDefault && branchesEqualToDefault == 1 && branch.Equals(defaultAsCueValue) {
 			_, bPath := branch.ReferencePath()
 			_, dPath := defaultAsCueValue.ReferencePath()
 
@@ -831,6 +843,18 @@ func (g *generator) declareNumber(v cue.Value, defVal any, hints ir.JenniesHints
 		}
 	}
 
+	// Newer versions of CUE expand the sized float types into explicit bounds
+	// (`float64 & <=1` is formatted as `>=-1.79e+308 & <=1`), so the type name
+	// is gone from the syntax: recover it from the kind and the limits it was expanded to.
+	if numberType == "" && !v.IsConcrete() {
+		switch {
+		case strings.Contains(string(numberTypeWithConstraintsAsString), "e+308"):
+			numberType = ir.KindFloat64
+		case strings.Contains(string(numberTypeWithConstraintsAsString), "e+38"):
+			numberType = ir.KindFloat32
+		}
+	}
+
 	if numberType == "" {
 		return ir.Type{}, errorWithCueRef(v, "could not infer number type from expression '%s'", numberTypeWithConstraintsAsString)
 	}
@@ -917,6 +941,10 @@ func (g *generator) declareNumberConstraints(node cueast.Node, numberType ir.Sca
 					return
 				}
 
+				if impliedByFloatKind(numberType, x.Op, arg) {
+					return
+				}
+
 				constraints = append(constraints, ir.TypeConstraint{
 					Op:   mapTokenToAstOp(x.Op),
 					Args: []any{arg},
@@ -933,6 +961,34 @@ func (g *generator) declareNumberConstraints(node cueast.Node, numberType ir.Sca
 	walk(expr)
 
 	return constraints, nil
+}
+
+// impliedByFloatKind reports whether a bound is one of the limits of the given
+// float type. Newer versions of CUE expand `float64` into these bounds.
+func impliedByFloatKind(kind ir.ScalarKind, op token.Token, arg any) bool {
+	f, ok := arg.(float64)
+	if !ok {
+		return false
+	}
+
+	var limit float64
+	switch kind {
+	case ir.KindFloat64:
+		limit = math.MaxFloat64
+	case ir.KindFloat32:
+		limit = math.MaxFloat32
+	default:
+		return false
+	}
+
+	switch op {
+	case token.GEQ:
+		return f == -limit
+	case token.LEQ:
+		return f == limit
+	default:
+		return false
+	}
 }
 
 func isDefault(e cueast.Expr) bool {
@@ -1066,6 +1122,18 @@ func (g *generator) declareList(v cue.Value, defVal any, hints ir.JenniesHints) 
 
 	e := v.LookupPath(cue.MakePath(cue.AnyIndex))
 	if !e.Exists() {
+		// Newer versions of CUE report the default as equal to the disjunction
+		// (so the peeling above doesn't happen), and don't expose the list element
+		// on the disjunction itself: look for it in its operands instead.
+		_, operands := v.Expr()
+		for _, operand := range operands {
+			if candidate := operand.LookupPath(cue.MakePath(cue.AnyIndex)); candidate.Exists() {
+				e = candidate
+				break
+			}
+		}
+	}
+	if !e.Exists() {
 		// unreachable?
 		return ir.Type{}, errorWithCueRef(v, "open list must have a type")
 	}
@@ -1093,6 +1161,13 @@ func (g *generator) removeTautologicalUnification(v cue.Value) cue.Value {
 
 	// for now, we only simplify purely binary operations
 	if len(branches) != 2 {
+		return v
+	}
+
+	// A type unified with a concrete value (`#Enum & "A"`) is not tautological, even when the
+	// type's default is that value (`#Enum: *"A" | "B"`): the concrete value is what matters
+	// here, and newer versions of CUE consider both branches equal in that case.
+	if branches[1].IsConcrete() != branches[0].IsConcrete() {
 		return v
 	}
 

@@ -293,7 +293,7 @@ func addURLToOverlay(ctx context.Context, overlay cueOverlay, overlayPrefix stri
 }
 
 func addFileImportsToOverlay(ctx context.Context, overlay cueOverlay, overlayPrefix string, file *cueast.File) error {
-	for _, imp := range file.Imports {
+	for imp := range file.ImportSpecs() {
 		importPath := strings.Trim(imp.Path.Value, `"`)
 		instance := overlayPrefix + "/" + importPath
 
