@@ -57,9 +57,10 @@ func integerRangeOf(kind ir.ScalarKind) (integerRange, bool) {
 // integerConjuncts holds the `int` type and the inclusive bounds that an
 // integer value was built from, before CUE merged them.
 type integerConjuncts struct {
-	sawInt bool
-	min    map[string]bool
-	max    map[string]bool
+	sawInt  bool
+	sawUint bool
+	min     map[string]bool
+	max     map[string]bool
 }
 
 // declaredIntegerKind returns the width of an integer value, derived from the
@@ -76,6 +77,12 @@ type integerConjuncts struct {
 func declaredIntegerKind(v cue.Value, inferred ir.ScalarKind) (ir.ScalarKind, bool) {
 	conjuncts := integerConjuncts{min: map[string]bool{}, max: map[string]bool{}}
 	conjuncts.collect(v, 0)
+
+	// Once evaluated, `uint` is indistinguishable from `int & >=0`: look at
+	// how the value was written to find out.
+	if field, ok := v.Source().(*cueast.Field); ok && mentionsUint(field.Value) {
+		conjuncts.sawUint = true
+	}
 
 	if !conjuncts.sawInt {
 		return "", false
@@ -98,8 +105,9 @@ func declaredIntegerKind(v cue.Value, inferred ir.ScalarKind) (ir.ScalarKind, bo
 	}
 
 	// `uint` is `int & >=0`, which is indistinguishable from an `int` written
-	// with the same bound. Keep the unsigned type CUE's syntax gave it.
-	if inferred == ir.KindUint64 && conjuncts.min["0"] {
+	// with the same bound once CUE has evaluated it: only keep the unsigned type
+	// if `uint` was actually written.
+	if conjuncts.sawUint {
 		return ir.KindUint64, true
 	}
 
@@ -133,8 +141,13 @@ func (c *integerConjuncts) collect(v cue.Value, depth int) {
 func (c *integerConjuncts) collectSyntax(node cueast.Node) {
 	switch x := node.(type) {
 	case *cueast.Ident:
-		if x.Name == "int" {
+		switch x.Name {
+		case "int":
 			c.sawInt = true
+		case "uint":
+			// `uint` is `int & >=0`
+			c.sawInt = true
+			c.sawUint = true
 		}
 	case *cueast.ParenExpr:
 		c.collectSyntax(x.X)
@@ -163,6 +176,24 @@ func (c *integerConjuncts) collectSyntax(node cueast.Node) {
 		case token.LEQ:
 			c.max[raw] = true
 		}
+	}
+}
+
+// mentionsUint reports whether the `uint` type is one of the operands of an expression.
+func mentionsUint(e cueast.Expr) bool {
+	switch x := e.(type) {
+	case *cueast.Ident:
+		return x.Name == "uint"
+	case *cueast.ParenExpr:
+		return mentionsUint(x.X)
+	case *cueast.BinaryExpr:
+		if x.Op != token.AND && x.Op != token.OR {
+			return false
+		}
+
+		return mentionsUint(x.X) || mentionsUint(x.Y)
+	default:
+		return false
 	}
 }
 
