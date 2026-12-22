@@ -1,11 +1,11 @@
 cuelabs.dev/go/oci/ociregistry v0.0.0-20261026160121-545c0455168d h1:VQJY+iqMtWilYwcSgEPqBrwqtb01z3n+w7ALc/xmQvk=
 cuelabs.dev/go/oci/ociregistry v0.0.0-20261026160121-545c0455168d/go.mod h1:ETJsQ880PrjcDPD/fN5ovoVEMYd6IzcWAuAESTZXLnU=
-cuelang.org/go v0.18.1 h1:Podsr/afFN+cPJCZO3zRgoCaoG/c5yGy2DzKve8H1uA=
-cuelang.org/go v0.18.1/go.mod h1:81LJSWawnRlHvOhFrp/3NWtBfiSh7IXrx27qWPO1uoA=
+cuelang.org/go v0.17.1 h1:liOkxZDqTHrzq0USJX+6bMYOZ5PSf+wzvQr15AHpDCQ=
+cuelang.org/go v0.17.1/go.mod h1:xlly/o1wSLvxOsi5vkQGieU0rLOt7TvUIizOFtnxHRU=
 github.com/bahlo/generic-list-go v0.2.0 h1:5sz/EEAK+ls5wF+NeqDpk5+iNdMDXrh3z3nPnH1Wvgk=
 github.com/bahlo/generic-list-go v0.2.0/go.mod h1:2KvAjgMlE5NNynlg/5iLrrCCZ2+5xWbdbCW3pNTGyYg=
-github.com/bufbuild/protocompile v0.14.2-0.20260824170637-a01cc8856977 h1:d+XK9ZDP9K7KHUhYoDYues0u0gAOPaMUmTbyJ0eWaTo=
-github.com/bufbuild/protocompile v0.14.2-0.20260824170637-a01cc8856977/go.mod h1:N/HDKSkwgQFrJyi/HMZF4WyRVBQDPzRzvXnhF2BPW2s=
+github.com/bufbuild/protocompile v0.14.1 h1:iA73zAf/fyljNjQKwYzUHD6AD4R8KMasmwa/FBatYVw=
+github.com/bufbuild/protocompile v0.14.1/go.mod h1:ppVdAIhbr2H8asPk6k4pY7t9zB1OU5DoEw9xY/FUi1c=
 github.com/buger/jsonparser v1.7.0 h1:VM1nYo7+jF7VlLg+JBnJlf5JzeasuGY8FNkmqz0f7co=
 github.com/buger/jsonparser v1.7.0/go.mod h1:6RYKKt7H4d4+iWqouImQ9R2FZql3VbhNgx27UK13J/0=
 github.com/cockroachdb/apd/v3 v3.2.4-0.20261022180432-e9c7a71a8579 h1:MfyLhikFSi3TUFRRO4PL6It3r+poIFaaKgZ4hPjwB2A=

@@ -3,7 +3,7 @@ module github.com/grafana/cog
 go 1.26.0
 
 require (
-	cuelang.org/go v0.18.1
+	cuelang.org/go v0.17.1
 	github.com/fatih/color v1.19.0
 	github.com/getkin/kin-openapi v0.154.0
 	github.com/goccy/go-yaml v1.19.3-0.20260407131736-edee2f91616c

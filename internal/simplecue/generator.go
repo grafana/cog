@@ -582,9 +582,20 @@ func (g *generator) declareDisjunction(v cue.Value, hints ir.JenniesHints, defau
 	_, disjunctionBranchesWithPossibleDefault := v.Expr()
 	defaultAsCueValue, hasDefault := v.Default()
 
+	// Some versions of CUE give an implicit default to disjunctions of lists (an empty list)
+	// that equals all of the branches: it doesn't single out any of them.
+	branchesEqualToDefault := 0
+	if hasDefault {
+		for _, branch := range disjunctionBranchesWithPossibleDefault {
+			if branch.Equals(defaultAsCueValue) {
+				branchesEqualToDefault++
+			}
+		}
+	}
+
 	disjunctionBranches := make([]cue.Value, 0, len(disjunctionBranchesWithPossibleDefault))
 	for _, branch := range disjunctionBranchesWithPossibleDefault {
-		if hasDefault && branch.Equals(defaultAsCueValue) {
+		if hasDefault && branchesEqualToDefault == 1 && branch.Equals(defaultAsCueValue) {
 			_, bPath := branch.ReferencePath()
 			_, dPath := defaultAsCueValue.ReferencePath()
 
