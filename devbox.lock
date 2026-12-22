@@ -119,42 +119,42 @@
         }
       }
     },
-    "gradle@8.14.8": {
-      "last_modified": "2026-11-29T13:33:18Z",
+    "gradle@8.14.9": {
+      "last_modified": "2026-12-17T07:46:21Z",
       "plugin_version": "0.0.1",
-      "resolved": "github:NixOS/nixpkgs/d9479961b0aad699cf4ab2f6b5b4d8751dabeaea#gradle",
+      "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575#gradle",
       "source": "devbox-search",
-      "version": "8.14.8",
+      "version": "8.14.9",
       "systems": {
         "aarch64-darwin": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/j6hvdy04j26fq9fis6xlfrphmagvk7wv-gradle-8.14.8",
+              "path": "/nix/store/vag28chl9sdlkhdqcxga88fny69w3z8s-gradle-8.14.9",
               "default": true
             }
           ],
-          "store_path": "/nix/store/j6hvdy04j26fq9fis6xlfrphmagvk7wv-gradle-8.14.8"
+          "store_path": "/nix/store/vag28chl9sdlkhdqcxga88fny69w3z8s-gradle-8.14.9"
         },
         "aarch64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/xgj0px1jgw9vlpfdpx1bg9zr69c2h4sa-gradle-8.14.8",
+              "path": "/nix/store/2h6m9c5ld315r6qn0z0rcmyr4i171fzy-gradle-8.14.9",
               "default": true
             }
           ],
-          "store_path": "/nix/store/xgj0px1jgw9vlpfdpx1bg9zr69c2h4sa-gradle-8.14.8"
+          "store_path": "/nix/store/2h6m9c5ld315r6qn0z0rcmyr4i171fzy-gradle-8.14.9"
         },
         "x86_64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/7pp2b54gwy3g23rwn25p4mvwxs1lhn95-gradle-8.14.8",
+              "path": "/nix/store/dapz53g7p5vpkdlsgyx5myxclsqqmvbq-gradle-8.14.9",
               "default": true
             }
           ],
-          "store_path": "/nix/store/7pp2b54gwy3g23rwn25p4mvwxs1lhn95-gradle-8.14.8"
+          "store_path": "/nix/store/dapz53g7p5vpkdlsgyx5myxclsqqmvbq-gradle-8.14.9"
         }
       }
     },
