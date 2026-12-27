@@ -158,41 +158,41 @@
         }
       }
     },
-    "php83Packages.composer@2.11.3": {
-      "last_modified": "2026-11-29T13:33:18Z",
-      "resolved": "github:NixOS/nixpkgs/d9479961b0aad699cf4ab2f6b5b4d8751dabeaea#php83Packages.composer",
+    "php83Packages.composer@2.11.4": {
+      "last_modified": "2026-12-26T05:38:13Z",
+      "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0#php83Packages.composer",
       "source": "devbox-search",
-      "version": "2.11.3",
+      "version": "2.11.4",
       "systems": {
         "aarch64-darwin": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/d04ipk5gkqzh37m916hnlfwfy7chi63r-composer-2.11.3",
+              "path": "/nix/store/c4rlg38p60jr4hyl3qq5ffv8m0vrsdbk-composer-2.11.4",
               "default": true
             }
           ],
-          "store_path": "/nix/store/d04ipk5gkqzh37m916hnlfwfy7chi63r-composer-2.11.3"
+          "store_path": "/nix/store/c4rlg38p60jr4hyl3qq5ffv8m0vrsdbk-composer-2.11.4"
         },
         "aarch64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/y2kc0jv37zf5nrnirycxxhd1gxca93sp-composer-2.11.3",
+              "path": "/nix/store/v4jxjr4pi0wh0fvy0w5g1il6p6fqs7xk-composer-2.11.4",
               "default": true
             }
           ],
-          "store_path": "/nix/store/y2kc0jv37zf5nrnirycxxhd1gxca93sp-composer-2.11.3"
+          "store_path": "/nix/store/v4jxjr4pi0wh0fvy0w5g1il6p6fqs7xk-composer-2.11.4"
         },
         "x86_64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/s26ymy9jlfda1a5wr999v8wx6yd3wsnn-composer-2.11.3",
+              "path": "/nix/store/wkyhxisbbvfmg6bi08pc1pdjzsjwy3h2-composer-2.11.4",
               "default": true
             }
           ],
-          "store_path": "/nix/store/s26ymy9jlfda1a5wr999v8wx6yd3wsnn-composer-2.11.3"
+          "store_path": "/nix/store/wkyhxisbbvfmg6bi08pc1pdjzsjwy3h2-composer-2.11.4"
         }
       }
     },
@@ -244,42 +244,42 @@
         }
       }
     },
-    "php@8.6.0": {
-      "last_modified": "2026-11-29T13:33:18Z",
+    "php@8.6.1": {
+      "last_modified": "2026-12-26T05:38:13Z",
       "plugin_version": "0.0.4",
-      "resolved": "github:NixOS/nixpkgs/d9479961b0aad699cf4ab2f6b5b4d8751dabeaea#php86",
+      "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0#php86",
       "source": "devbox-search",
-      "version": "8.6.0",
+      "version": "8.6.1",
       "systems": {
         "aarch64-darwin": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/ddcjzb583x9k213svczlb7k36z21l1xd-php-with-extensions-8.6.0",
+              "path": "/nix/store/d6niam24srkg9axv42xxibnhck5657s3-php-with-extensions-8.6.1",
               "default": true
             }
           ],
-          "store_path": "/nix/store/ddcjzb583x9k213svczlb7k36z21l1xd-php-with-extensions-8.6.0"
+          "store_path": "/nix/store/d6niam24srkg9axv42xxibnhck5657s3-php-with-extensions-8.6.1"
         },
         "aarch64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/pwibw38icbmppcxvdiagg9gf8iwa1b1p-php-with-extensions-8.6.0",
+              "path": "/nix/store/ib7za6wqvmix2x2czlipl0fbn9zj2ikr-php-with-extensions-8.6.1",
               "default": true
             }
           ],
-          "store_path": "/nix/store/pwibw38icbmppcxvdiagg9gf8iwa1b1p-php-with-extensions-8.6.0"
+          "store_path": "/nix/store/ib7za6wqvmix2x2czlipl0fbn9zj2ikr-php-with-extensions-8.6.1"
         },
         "x86_64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/wdcblk2br7nrzmyl320xr4kp6i84wqi9-php-with-extensions-8.6.0",
+              "path": "/nix/store/3225w061q11x0wkwk9fbfyph8cs4lpgz-php-with-extensions-8.6.1",
               "default": true
             }
           ],
-          "store_path": "/nix/store/wdcblk2br7nrzmyl320xr4kp6i84wqi9-php-with-extensions-8.6.0"
+          "store_path": "/nix/store/3225w061q11x0wkwk9fbfyph8cs4lpgz-php-with-extensions-8.6.1"
         }
       }
     },
