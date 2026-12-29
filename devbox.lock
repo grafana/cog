@@ -81,41 +81,41 @@
         }
       }
     },
-    "goreleaser@2.20.6": {
-      "last_modified": "2026-12-15T06:00:05Z",
-      "resolved": "github:NixOS/nixpkgs/082643466abda56ec087bdb1279e1e1777d9c5ca#goreleaser",
+    "goreleaser@2.20.7": {
+      "last_modified": "2026-12-26T05:38:13Z",
+      "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0#goreleaser",
       "source": "devbox-search",
-      "version": "2.20.6",
+      "version": "2.20.7",
       "systems": {
         "aarch64-darwin": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/f7damn6gna8vh8k1knw8nvp5g1i1i97j-goreleaser-2.20.6",
+              "path": "/nix/store/dfayn5c33m6x9bcsbnbvk5p4dg2k4nmn-goreleaser-2.20.7",
               "default": true
             }
           ],
-          "store_path": "/nix/store/f7damn6gna8vh8k1knw8nvp5g1i1i97j-goreleaser-2.20.6"
+          "store_path": "/nix/store/dfayn5c33m6x9bcsbnbvk5p4dg2k4nmn-goreleaser-2.20.7"
         },
         "aarch64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/zcii2wv0nlngy5b4zc3fh3r3n38prsnr-goreleaser-2.20.6",
+              "path": "/nix/store/wis7cznxq0ymkayqz3vbggcy4yi90l8p-goreleaser-2.20.7",
               "default": true
             }
           ],
-          "store_path": "/nix/store/zcii2wv0nlngy5b4zc3fh3r3n38prsnr-goreleaser-2.20.6"
+          "store_path": "/nix/store/wis7cznxq0ymkayqz3vbggcy4yi90l8p-goreleaser-2.20.7"
         },
         "x86_64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/sb6di9a2hhys57g1inqx6nf84f73wv0g-goreleaser-2.20.6",
+              "path": "/nix/store/rb5sa40896anmnrw5x6a9ijp3vr8z2fy-goreleaser-2.20.7",
               "default": true
             }
           ],
-          "store_path": "/nix/store/sb6di9a2hhys57g1inqx6nf84f73wv0g-goreleaser-2.20.6"
+          "store_path": "/nix/store/rb5sa40896anmnrw5x6a9ijp3vr8z2fy-goreleaser-2.20.7"
         }
       }
     },
@@ -158,41 +158,41 @@
         }
       }
     },
-    "php83Packages.composer@2.11.3": {
-      "last_modified": "2026-11-29T13:33:18Z",
-      "resolved": "github:NixOS/nixpkgs/d9479961b0aad699cf4ab2f6b5b4d8751dabeaea#php83Packages.composer",
+    "php83Packages.composer@2.11.4": {
+      "last_modified": "2026-12-26T05:38:13Z",
+      "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0#php83Packages.composer",
       "source": "devbox-search",
-      "version": "2.11.3",
+      "version": "2.11.4",
       "systems": {
         "aarch64-darwin": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/d04ipk5gkqzh37m916hnlfwfy7chi63r-composer-2.11.3",
+              "path": "/nix/store/c4rlg38p60jr4hyl3qq5ffv8m0vrsdbk-composer-2.11.4",
               "default": true
             }
           ],
-          "store_path": "/nix/store/d04ipk5gkqzh37m916hnlfwfy7chi63r-composer-2.11.3"
+          "store_path": "/nix/store/c4rlg38p60jr4hyl3qq5ffv8m0vrsdbk-composer-2.11.4"
         },
         "aarch64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/y2kc0jv37zf5nrnirycxxhd1gxca93sp-composer-2.11.3",
+              "path": "/nix/store/v4jxjr4pi0wh0fvy0w5g1il6p6fqs7xk-composer-2.11.4",
               "default": true
             }
           ],
-          "store_path": "/nix/store/y2kc0jv37zf5nrnirycxxhd1gxca93sp-composer-2.11.3"
+          "store_path": "/nix/store/v4jxjr4pi0wh0fvy0w5g1il6p6fqs7xk-composer-2.11.4"
         },
         "x86_64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/s26ymy9jlfda1a5wr999v8wx6yd3wsnn-composer-2.11.3",
+              "path": "/nix/store/wkyhxisbbvfmg6bi08pc1pdjzsjwy3h2-composer-2.11.4",
               "default": true
             }
           ],
-          "store_path": "/nix/store/s26ymy9jlfda1a5wr999v8wx6yd3wsnn-composer-2.11.3"
+          "store_path": "/nix/store/wkyhxisbbvfmg6bi08pc1pdjzsjwy3h2-composer-2.11.4"
         }
       }
     },
