@@ -43,7 +43,7 @@ func apiReferenceFormatter() apiref.APIReferenceFormatter {
 			typesFormatter := defaultTypeFormatter(context, func(alias string, pkg string) string {
 				return alias
 			}, func(alias string, pkg string, module string) string {
-				return alias
+				return formatPackageName(alias)
 			})
 			formatted, err := typesFormatter.formatObject(object)
 			if err != nil {
@@ -82,7 +82,7 @@ func apiReferenceFormatter() apiref.APIReferenceFormatter {
 			typesFormatter := builderTypeFormatter(context, func(alias string, pkg string) string {
 				return alias
 			}, func(alias string, pkg string, module string) string {
-				return alias
+				return formatPackageName(alias)
 			})
 			args := tools.Map(builder.Constructor.Args, func(arg ir.Argument) string {
 				argType := typesFormatter.formatType(arg.Type)
@@ -102,7 +102,7 @@ func apiReferenceFormatter() apiref.APIReferenceFormatter {
 			typesFormatter := builderTypeFormatter(context, func(alias string, pkg string) string {
 				return alias
 			}, func(alias string, pkg string, module string) string {
-				return alias
+				return formatPackageName(alias)
 			})
 			args := tools.Map(option.Args, func(arg ir.Argument) string {
 				newArgType := arg.Type.DeepCopy()

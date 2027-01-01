@@ -8,11 +8,16 @@ import (
 	"github.com/grafana/cog/pkg/imports"
 )
 
+func formatPackageName(pkg string) string {
+	return strings.ReplaceAll(pkg, "-", "_")
+}
+
 func NewImportMap() *ModuleImportMap {
 	return NewModuleImportMap(
 		imports.WithAliasSanitizer[ModuleImportMap](func(alias string) string {
-			return strings.ReplaceAll(alias, "/", "")
+			return formatPackageName(strings.ReplaceAll(alias, "/", ""))
 		}),
+		imports.WithImportPathSanitizer[ModuleImportMap](formatPackageName),
 		imports.WithFormatter(func(importMap ModuleImportMap) string {
 			if importMap.Imports.Len() == 0 {
 				return ""
@@ -74,22 +79,22 @@ func NewModuleImportMap(opts ...imports.ImportMapOption[ModuleImportMap]) *Modul
 }
 
 func (im ModuleImportMap) AddPackage(alias string, pkg string) string {
-	sanitizedAlias := im.config.AliasSanitizer(alias)
-
-	im.Imports.Set(sanitizedAlias, ImportStmt{
-		Package: pkg,
-	})
-
-	return sanitizedAlias
+	return im.AddModule(alias, pkg, "")
 }
 
 func (im ModuleImportMap) AddModule(alias string, pkg string, module string) string {
 	sanitizedAlias := im.config.AliasSanitizer(alias)
 
-	im.Imports.Set(sanitizedAlias, ImportStmt{
-		Package: pkg,
-		Module:  module,
-	})
+	stmt := ImportStmt{
+		Package: im.config.ImportPathSanitizer(pkg),
+		Module:  im.config.ImportPathSanitizer(module),
+	}
+
+	// A model such as "foo-builder" can share an alias with the builder for "foo".
+	for im.Imports.Has(sanitizedAlias) && im.Imports.Get(sanitizedAlias) != stmt {
+		sanitizedAlias += "_"
+	}
+	im.Imports.Set(sanitizedAlias, stmt)
 
 	return sanitizedAlias
 }

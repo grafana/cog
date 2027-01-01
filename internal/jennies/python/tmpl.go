@@ -52,6 +52,9 @@ func initTemplates(config Config, apiRefCollector *apiref.APIReferenceCollector)
 			"importModule": func(alias string, pkg string, module string) string {
 				panic("importModule() needs to be overridden by a jenny")
 			},
+			"builderPrefix": func(pkg string) string {
+				panic("builderPrefix() needs to be overridden by a jenny")
+			},
 			"importPkg": func(alias string, pkg string) string {
 				panic("importPkg() needs to be overridden by a jenny")
 			},
@@ -77,6 +80,7 @@ func formattingTemplateFuncs() template.FuncMap {
 		"refToType": func(ref ir.RefType) ir.Type {
 			return ref.AsType()
 		},
+		"formatPackageName":  formatPackageName,
 		"formatIdentifier":   formatIdentifier,
 		"formatFunctionName": formatFunctionName,
 		"formatPath":         formatFieldPath,
