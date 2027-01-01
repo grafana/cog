@@ -37,7 +37,7 @@ func (jenny RawTypes) Generate(context languages.Context) (codejen.Files, error)
 			return nil, err
 		}
 
-		filename := filepath.Join("models", schema.Package+".py")
+		filename := filepath.Join("models", formatPackageName(schema.Package)+".py")
 
 		files = append(files, *codejen.NewFile(filename, output, jenny))
 	}
@@ -51,7 +51,7 @@ func (jenny RawTypes) generateSchema(context languages.Context, schema *ir.Schem
 
 	imports := NewImportMap()
 	jenny.importModule = func(alias string, pkg string, module string) string {
-		if module == schema.Package {
+		if (pkg == "..models" || pkg == ".") && module == schema.Package {
 			return ""
 		}
 

@@ -81,6 +81,7 @@ func (language *Language) Jennies(globalConfig languages.Config) *codejen.JennyL
 			"Debug": globalConfig.Debug,
 		},
 		ExtraData: language.config.ExtraFilesTemplatesData,
+		TmplFuncs: formattingTemplateFuncs(),
 	}
 
 	jenny := codejen.JennyListWithNamer(func(_ languages.Context) string {

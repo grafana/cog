@@ -59,7 +59,7 @@ func (jenny *Builder) Generate(context languages.Context) (codejen.Files, error)
 			source.Write(output)
 		}
 
-		filename := filepath.Join("builders", pkg+".py")
+		filename := filepath.Join("builders", formatPackageName(pkg)+".py")
 		completeSource := jenny.imports.String() + "\n" + source.String()
 
 		files = append(files, *codejen.NewFile(filename, []byte(completeSource), jenny))
@@ -83,6 +83,15 @@ func (jenny *Builder) generateBuilder(context languages.Context, builder ir.Buil
 		Return: fullObjectName,
 	})
 
+	builderPrefix := func(pkg string) string {
+		if strings.EqualFold(pkg, builder.Package) {
+			return ""
+		}
+
+		module := strings.ToLower(pkg)
+		return jenny.importModule(module+"_builder", "..builders", module) + "."
+	}
+
 	for _, factory := range builder.Factories {
 		jenny.apiRefCollector.RegisterFunction(builder.Package, apiref.FunctionReference{
 			Name:     factory.Name,
@@ -93,13 +102,14 @@ func (jenny *Builder) generateBuilder(context languages.Context, builder ir.Buil
 					Type: jenny.typeFormatter.formatType(arg.Type),
 				}
 			}),
-			Return: builder.Name,
+			Return: builderPrefix(factory.BuilderRef.ReferredPkg) + formatObjectName(factory.BuilderRef.ReferredType),
 		})
 	}
 
 	return jenny.tmpl.
 		Funcs(template.TypeResolvingHelpers(context)).
 		Funcs(map[string]any{
+			"builderPrefix":           builderPrefix,
 			"importModule":            jenny.importModule,
 			"isDisjunctionOfBuilders": context.IsDisjunctionOfBuilders,
 			"formatType":              jenny.typeFormatter.formatType,

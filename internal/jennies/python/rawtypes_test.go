@@ -143,3 +143,73 @@ def custom_method(self) -> str:
 		runTest(config)
 	})
 }
+
+func TestPython_DashedPackages(t *testing.T) {
+	req := require.New(t)
+	local := ir.NewObject("front-end", "Local", ir.NewStruct(
+		ir.NewStructField("name", ir.NewScalar(ir.KindString), ir.Required()),
+	))
+	mode := ir.NewObject("HTTP-API", "Mode", ir.NewEnum([]ir.EnumValue{
+		{Name: "Auto", Type: ir.NewScalar(ir.KindString), Value: "auto"},
+	}))
+	root := ir.NewObject("front-end", "Root", ir.NewStruct(
+		ir.NewStructField("local", ir.NewRef("front-end", "Local"), ir.Required()),
+		ir.NewStructField("mode", ir.NewRef("HTTP-API", "Mode"), ir.Required()),
+	))
+	ctx := languages.Context{
+		Schemas: ir.Schemas{
+			{Package: "front-end", Objects: testutils.ObjectsMap(local, root)},
+			{Package: "HTTP-API", Objects: testutils.ObjectsMap(mode)},
+		},
+		Builders: ir.Builders{
+			{Package: "front-end", Name: "Root", For: root, Factories: []ir.BuilderFactory{
+				{Name: "makeLocal", BuilderRef: ir.RefType{ReferredPkg: "item-pkg", ReferredType: "Item"}},
+			}},
+			{Package: "item-pkg", Name: "Item", For: local},
+		},
+	}
+
+	lang := New(logs.NoopLogger(), Config{GenerateJSONMarshaller: true})
+	files, err := lang.Jennies(languages.Config{Types: true, Builders: true, APIReference: true}).Generate(ctx)
+	req.NoError(err)
+	output := make(map[string]string, len(files))
+	for _, file := range files {
+		output[filepath.ToSlash(file.RelativePath)] = string(file.Data)
+	}
+
+	src := output["models/front_end.py"]
+	req.Contains(src, "local: 'Local'")
+	req.NotContains(src, "from ..models import front_end")
+	req.Contains(src, "from ..models import HTTP_API")
+	req.Contains(src, "else HTTP_API.Mode.AUTO")
+	req.Contains(output["models/HTTP_API.py"], "class Mode(")
+	req.Contains(output["docs/Reference/front-end/object-Root.md"], "mode: HTTP_API.Mode")
+
+	builder := output["builders/front_end.py"]
+	req.Contains(builder, "from ..builders import item_pkg as item_pkg_builder")
+	req.NotContains(builder, "from ..models import item_pkg")
+	req.Contains(builder, "def make_local() -> item_pkg_builder.Item:")
+	req.Contains(builder, "builder = item_pkg_builder.Item()")
+	req.Contains(output["docs/Reference/front-end/index.md"], "def make_local() -> item_pkg_builder.Item")
+}
+
+func TestPython_BuilderPackageCollision(t *testing.T) {
+	obj := ir.NewObject("models", "Item", ir.NewStruct())
+	ctx := languages.Context{Builders: ir.Builders{
+		{Package: "a-b", Name: "Item", For: obj},
+		{Package: "a_b", Name: "Item", For: obj},
+	}}
+	lang := New(logs.NoopLogger(), Config{})
+	_, err := lang.Jennies(languages.Config{Builders: true}).Generate(ctx)
+	require.ErrorContains(t, err, "multiple files at path")
+}
+
+func TestPython_ImportAliases(t *testing.T) {
+	m := NewImportMap()
+	require.Equal(t, "ET", m.AddPackage("ET", "xml.etree.ElementTree"))
+	require.Equal(t, "ClockUTC", m.AddModule("ClockUTC", "datetime", "UTC"))
+	require.Equal(t, "foo_builder", m.AddModule("foo-builder", "..models", "foo-builder"))
+	require.Equal(t, "foo_builder_", m.AddModule("foo_builder", "..builders", "foo"))
+	require.Equal(t, "import xml.etree.ElementTree as ET\nfrom datetime import UTC as ClockUTC\n"+
+		"from ..models import foo_builder\nfrom ..builders import foo as foo_builder_", m.String())
+}
